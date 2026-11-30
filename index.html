@@ -4,376 +4,357 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>M1 Películas Automotivas</title>
-  <meta name="description" content="M1 Películas Automotivas — aplicação premium de películas para o seu veículo. Fale conosco pelo WhatsApp, visite nosso site, avalie no Google ou trace sua rota." />
-  <meta name="theme-color" content="#07080a" />
-  <meta property="og:title" content="M1 Películas Automotivas" />
-  <meta property="og:description" content="Proteção, conforto e estilo. Aplicação premium de películas automotivas." />
+  <meta name="description" content="M1 Películas — aplicação premium de películas automotivas. Fale pelo WhatsApp, visite o site, avalie no Google ou trace sua rota." />
+  <meta name="theme-color" content="#050506" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23d9b26a'%3EM1%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="M1 Películas Automotivas" />
+  <meta property="og:description" content="Proteção, conforto e estilo para o seu veículo." />
+  <meta property="og:image" content="assets/og.jpg" />
+
+  <link rel="preload" as="image" href="assets/logo.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Saira:ital,wght@1,600;1,800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #07080a;
-      --surface: rgba(255, 255, 255, 0.035);
-      --surface-hover: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f3f1ec;
-      --muted: #8e8f94;
-      --gold: #d9b26a;
-      --gold-soft: #f0d9a8;
-      --wa: #25d366;
-      --radius: 18px;
+      --bg: #050506;
+      --text: #f4f4f5;
+      --muted: #9a9ba1;
+      --red: #ff1a12;
+      --red-deep: #b80600;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --glass: rgba(18, 18, 21, 0.62);
+      --cut: 14px; /* chanfro dos cantos, no estilo do logo */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body { height: 100%; }
-
     body {
+      min-height: 100svh;
       background: var(--bg);
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
-      min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 48px 20px calc(32px + env(safe-area-inset-bottom));
+      padding: 40px 16px calc(28px + env(safe-area-inset-bottom));
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* ---------- Fundo: vidro escuro com reflexos ---------- */
-    .bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
+    /* =================== FUNDO =================== */
+    .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+    /* fibra de carbono */
+    .carbon {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(27deg, #0c0c0e 5px, transparent 5px) 0 5px,
+        linear-gradient(207deg, #0c0c0e 5px, transparent 5px) 10px 0,
+        linear-gradient(27deg, #111114 5px, transparent 5px) 0 10px,
+        linear-gradient(207deg, #111114 5px, transparent 5px) 10px 5px,
+        linear-gradient(90deg, #0d0d10 10px, transparent 10px),
+        linear-gradient(#0e0e11 25%, #0b0b0d 25%, #0b0b0d 50%, transparent 50%, transparent 75%, #101013 75%, #101013);
+      background-color: #09090b;
+      background-size: 20px 20px;
+      opacity: 0.55;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 85%);
+              mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 85%);
     }
-    .bg::before {
-      /* brilho dourado suave no topo */
-      content: "";
-      position: absolute;
-      top: -30vmax;
-      left: 50%;
-      width: 80vmax;
-      height: 60vmax;
+
+    /* brilho cromado atrás do logo */
+    .glow-top {
+      position: absolute; left: 50%; top: -18vh;
+      width: 900px; height: 620px; max-width: 160vw;
       transform: translateX(-50%);
-      background: radial-gradient(closest-side, rgba(217, 178, 106, 0.16), transparent 70%);
-      filter: blur(10px);
-    }
-    .bg::after {
-      /* vinheta */
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
-    }
-    .sheen {
-      /* faixa de reflexo que atravessa, como luz passando no vidro */
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 40%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
-      transform: rotate(18deg);
-      animation: sheen 9s ease-in-out infinite;
-    }
-    @keyframes sheen {
-      0%, 15% { left: -60%; }
-      65%, 100% { left: 130%; }
-    }
-    .grain {
-      position: absolute;
-      inset: 0;
-      opacity: 0.05;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.10), transparent 70%);
     }
 
-    /* ---------- Conteúdo ---------- */
-    main {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+    /* luz vermelha, como lanterna traseira */
+    .glow-red {
+      position: absolute; left: 50%; bottom: -38vh;
+      width: 1100px; height: 70vh; max-width: 200vw;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(255, 26, 18, 0.30), rgba(184, 6, 0, 0.10) 55%, transparent 75%);
+      animation: pulse 6s ease-in-out infinite;
     }
+    @keyframes pulse { 50% { opacity: 0.7; } }
 
-    .reveal {
+    /* faixas de velocidade inclinadas */
+    .streaks {
+      position: absolute; inset: -20%;
+      transform: skewX(-24deg);
+    }
+    .streaks i {
+      position: absolute; display: block;
+      height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
       opacity: 0;
-      transform: translateY(14px);
-      animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      animation: streak var(--d, 5s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 0 6px rgba(255, 26, 18, 0.8));
     }
+    .streaks i.w { background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); filter: none; height: 1px; }
+    @keyframes streak {
+      0%   { transform: translateX(-60vw); opacity: 0; }
+      15%  { opacity: 1; }
+      70%  { opacity: 1; }
+      100% { transform: translateX(160vw); opacity: 0; }
+    }
+
+    /* reflexo de vidro passando (película) */
+    .sheen {
+      position: absolute; top: -40%; left: -70%;
+      width: 45%; height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05) 45%, rgba(255,255,255,.08) 50%, rgba(255, 255, 255, 0.05) 55%, transparent);
+      transform: rotate(16deg);
+      animation: sheen 10s ease-in-out infinite;
+    }
+    @keyframes sheen { 0%, 20% { left: -70%; } 70%, 100% { left: 140%; } }
+
+    .vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+    }
+
+    /* =================== CONTEÚDO =================== */
+    main {
+      width: 100%; max-width: 430px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+
+    .reveal { opacity: 0; transform: translateY(16px); animation: reveal .9s cubic-bezier(.2,.7,.2,1) forwards; }
     @keyframes reveal { to { opacity: 1; transform: none; } }
 
     .logo {
-      width: 104px;
-      height: 104px;
-      border-radius: 28px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      background:
-        linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 55%),
-        #0d0e11;
-      border: 1px solid var(--border-strong);
-      box-shadow:
-        0 30px 60px -20px rgba(0, 0, 0, 0.9),
-        0 0 0 6px rgba(255, 255, 255, 0.02),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-    .logo img { width: 100%; height: 100%; object-fit: cover; }
-    .logo-mark {
-      font-family: "Unbounded", sans-serif;
-      font-weight: 700;
-      font-size: 38px;
-      letter-spacing: -0.02em;
-      background: linear-gradient(180deg, var(--gold-soft), var(--gold) 60%, #a5803f);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .eyebrow {
-      margin-top: 28px;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .eyebrow::before, .eyebrow::after {
-      content: "";
-      width: 22px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-    .eyebrow::after { transform: scaleX(-1); }
-
-    h1 {
-      margin-top: 14px;
-      font-family: "Unbounded", sans-serif;
-      font-weight: 500;
-      font-size: clamp(26px, 7vw, 32px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      width: min(300px, 78vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 26, 18, 0.18));
     }
 
     .tagline {
+      margin-top: 26px;
+      font-family: "Saira", sans-serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #d6d6da;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .tagline b { color: var(--red); font-weight: 800; }
+
+    .intro {
       margin-top: 12px;
+      max-width: 330px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.6;
-      font-weight: 300;
-      max-width: 320px;
     }
 
-    /* ---------- Botões ---------- */
-    .links {
-      margin-top: 36px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    /* =================== BOTÕES =================== */
+    .links { margin-top: 34px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
 
     .btn {
-      --accent: var(--gold);
       position: relative;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px;
+      padding: 15px 18px 15px 16px;
       color: var(--text);
       text-decoration: none;
       text-align: left;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      overflow: hidden;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 60%),
+        var(--glass);
+      clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform .25s ease, background .25s ease;
       -webkit-tap-highlight-color: transparent;
+      isolation: isolate;
     }
+    /* borda chanfrada */
+    .btn::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--line-strong), var(--line) 40%, var(--line) 70%, rgba(255,26,18,.35));
+      clip-path: inherit;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+    }
+    /* filete vermelho à esquerda, como o sublinhado do logo */
+    .btn .bar {
+      position: absolute; left: 0; top: 22%; bottom: 22%;
+      width: 3px; background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+      transform: scaleY(.45); opacity: .7;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    /* reflexo ao passar o mouse */
     .btn::after {
-      /* reflexo ao passar o mouse */
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.09) 50%, transparent 70%);
       transform: translateX(-100%);
-      transition: transform 0.7s ease;
+      transition: transform .7s ease;
+      pointer-events: none;
     }
-    .btn:hover, .btn:focus-visible {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
-      outline: none;
-    }
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02) 60%), rgba(24,24,28,.75); outline: none; }
     .btn:hover::after, .btn:focus-visible::after { transform: translateX(100%); }
-    .btn:active { transform: translateY(0) scale(0.99); }
+    .btn:hover .bar, .btn:focus-visible .bar { transform: scaleY(1); opacity: 1; }
+    .btn:active { transform: translateY(0) scale(.99); }
 
     .icon {
-      flex: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--accent);
+      flex: none; width: 44px; height: 44px;
+      display: grid; place-items: center;
+      color: #fff;
+      background: linear-gradient(160deg, #2a2a30, #121215);
+      border: 1px solid var(--line-strong);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
     }
-    .icon svg { width: 22px; height: 22px; }
+    .icon svg { width: 21px; height: 21px; }
 
     .label { flex: 1; min-width: 0; }
-    .label strong { display: block; font-weight: 500; font-size: 15.5px; }
-    .label span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
-
-    .arrow {
-      flex: none;
-      width: 18px;
-      height: 18px;
-      color: var(--muted);
-      transition: transform 0.25s ease, color 0.25s ease;
+    .label strong {
+      display: block;
+      font-family: "Saira", sans-serif; font-style: italic; font-weight: 800;
+      font-size: 16.5px; letter-spacing: .02em; text-transform: uppercase;
     }
-    .btn:hover .arrow { transform: translateX(3px); color: var(--text); }
+    .label small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--muted); }
+    .stars { color: var(--red); letter-spacing: 2px; font-size: 11px; margin-right: 4px; }
 
-    /* WhatsApp: destaque principal */
+    .arrow { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .25s, color .25s; }
+    .btn:hover .arrow { transform: translateX(3px); color: #fff; }
+
+    /* principal: WhatsApp em vermelho da marca */
     .btn.primary {
-      --accent: #fff;
-      background: linear-gradient(135deg, #1fb457, #128c4a);
-      border-color: rgba(37, 211, 102, 0.5);
-      box-shadow: 0 18px 40px -16px rgba(37, 211, 102, 0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+      background: linear-gradient(135deg, #ff2a1f 0%, #e00b00 55%, #a80500 100%);
+      box-shadow: 0 0 0 1px rgba(255,80,70,.4) inset;
+      filter: drop-shadow(0 14px 28px rgba(255, 26, 18, 0.35));
     }
-    .btn.primary:hover {
-      background: linear-gradient(135deg, #25c862, #149a51);
-      border-color: rgba(37, 211, 102, 0.8);
-      box-shadow: 0 22px 46px -16px rgba(37, 211, 102, 0.55), inset 0 1px 0 rgba(255,255,255,0.25);
-    }
-    .btn.primary .icon { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.22); }
-    .btn.primary .label span { color: rgba(255, 255, 255, 0.8); }
-    .btn.primary .arrow { color: rgba(255, 255, 255, 0.85); }
+    .btn.primary:hover { background: linear-gradient(135deg, #ff3b30 0%, #f01200 55%, #b80600 100%); }
+    .btn.primary::before { background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.1) 50%, rgba(0,0,0,.2)); }
+    .btn.primary .bar { display: none; }
+    .btn.primary .icon { background: rgba(0,0,0,.22); border-color: rgba(255,255,255,.3); }
+    .btn.primary .label small { color: rgba(255,255,255,.85); }
+    .btn.primary .arrow { color: #fff; }
 
-    .label span.stars { display: inline; margin: 0; color: var(--gold); letter-spacing: 2px; font-size: 11px; }
-
-    /* ---------- Rodapé ---------- */
-    footer {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 12px;
-    }
+    /* =================== RODAPÉ =================== */
+    footer { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #6d6e74; font-size: 12px; }
     .social { display: flex; gap: 10px; }
     .social a {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+      width: 40px; height: 40px; display: grid; place-items: center;
+      color: var(--muted); background: var(--glass); border: 1px solid var(--line);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: color .2s, transform .2s;
     }
-    .social a:hover { color: var(--gold); border-color: var(--border-strong); transform: translateY(-2px); }
+    .social a:hover { color: var(--red); transform: translateY(-2px); }
     .social svg { width: 18px; height: 18px; }
+    .rule { width: 64px; height: 3px; background: var(--red); transform: skewX(-24deg); box-shadow: 0 0 10px rgba(255,26,18,.6); }
     .hidden { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
-      .sheen { animation: none; display: none; }
+      .streaks, .sheen { display: none; }
+      .glow-red { animation: none; }
       .reveal { animation: none; opacity: 1; transform: none; }
-      .btn, .btn::after, .arrow { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true">
+    <div class="carbon"></div>
+    <div class="glow-top"></div>
+    <div class="glow-red"></div>
+    <div class="streaks">
+      <i style="top:18%; width:38vw; --d:6s;   --delay:.2s"></i>
+      <i class="w" style="top:27%; width:22vw; --d:4.5s; --delay:2.1s"></i>
+      <i style="top:41%; width:30vw; --d:7s;   --delay:3.4s"></i>
+      <i class="w" style="top:58%; width:26vw; --d:5.5s; --delay:1.2s"></i>
+      <i style="top:69%; width:44vw; --d:6.5s; --delay:4.6s"></i>
+      <i style="top:83%; width:24vw; --d:5s;   --delay:.9s"></i>
+    </div>
     <div class="sheen"></div>
-    <div class="grain"></div>
+    <div class="vignette"></div>
   </div>
 
   <main>
-    <div class="logo reveal" style="animation-delay:.05s" id="logo">
-      <span class="logo-mark">M1</span>
-    </div>
+    <picture class="reveal" style="animation-delay:.05s">
+      <source srcset="assets/logo.webp" type="image/webp" />
+      <img class="logo" src="assets/logo.png" alt="M1 Películas" width="900" height="604" />
+    </picture>
 
-    <p class="eyebrow reveal" style="animation-delay:.15s">Películas Automotivas</p>
-    <h1 class="reveal" style="animation-delay:.22s" id="title">M1 Películas</h1>
-    <p class="tagline reveal" style="animation-delay:.3s" id="tagline">
-      Proteção, conforto térmico e estilo com acabamento impecável.
+    <p class="tagline reveal" style="animation-delay:.18s">
+      Proteção <b>/</b> Conforto <b>/</b> Estilo
+    </p>
+    <p class="intro reveal" style="animation-delay:.26s" id="intro">
+      Películas automotivas premium com aplicação de precisão e acabamento impecável.
     </p>
 
     <nav class="links" aria-label="Links principais">
-      <a class="btn primary reveal" style="animation-delay:.4s" id="btn-whatsapp" target="_blank" rel="noopener">
+      <a class="btn primary reveal" style="animation-delay:.38s" id="btn-whatsapp" target="_blank" rel="noopener">
         <span class="icon">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.98 6.67 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.45 9.43m8.04-17.47A11.3 11.3 0 0 0 12.05.7C5.78.7.67 5.8.67 12.07c0 2 .52 3.96 1.52 5.69L.58 23.66l6.04-1.58a11.35 11.35 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.33-8.05"/></svg>
         </span>
         <span class="label">
           <strong>Falar no WhatsApp</strong>
-          <span>Orçamento sem compromisso</span>
+          <small>Orçamento rápido e sem compromisso</small>
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
 
-      <a class="btn reveal" style="animation-delay:.48s" id="btn-site" target="_blank" rel="noopener">
+      <a class="btn reveal" style="animation-delay:.46s" id="btn-site" target="_blank" rel="noopener">
+        <span class="bar"></span>
         <span class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.6 3.8 5.8 3.8 9.5s-1.3 6.9-3.8 9.5c-2.5-2.6-3.8-5.8-3.8-9.5S9.5 5.1 12 2.5z"/></svg>
         </span>
         <span class="label">
           <strong>Acessar o site</strong>
-          <span>Conheça nossos serviços e películas</span>
+          <small>Serviços, películas e trabalhos</small>
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
 
-      <a class="btn reveal" style="animation-delay:.56s" id="btn-review" target="_blank" rel="noopener">
+      <a class="btn reveal" style="animation-delay:.54s" id="btn-review" target="_blank" rel="noopener">
+        <span class="bar"></span>
         <span class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.08 6.33L12 17.31 6.32 20.3l1.08-6.33-4.6-4.49 6.36-.92L12 2.8z"/></svg>
         </span>
         <span class="label">
           <strong>Avaliar no Google</strong>
-          <span><span class="stars">★★★★★</span>&nbsp; Sua opinião faz a diferença</span>
+          <small><span class="stars">★★★★★</span>Sua opinião faz a diferença</small>
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
 
-      <a class="btn reveal" style="animation-delay:.64s" id="btn-maps" target="_blank" rel="noopener">
+      <a class="btn reveal" style="animation-delay:.62s" id="btn-maps" target="_blank" rel="noopener">
+        <span class="bar"></span>
         <span class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
         </span>
         <span class="label">
           <strong>Como chegar</strong>
-          <span id="address">Traçar rota no Google Maps</span>
+          <small id="address">Traçar rota no Google Maps</small>
         </span>
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </nav>
 
     <footer class="reveal" style="animation-delay:.75s">
-      <div class="social">
+      <div class="social" id="social">
         <a id="link-instagram" class="hidden" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
       </div>
-      <p>© <span id="year"></span> <span id="footer-name">M1 Películas Automotivas</span></p>
+      <span class="rule"></span>
+      <p>© <span id="year"></span> M1 Películas Automotivas</p>
     </footer>
   </main>
 
@@ -382,55 +363,37 @@
        CONFIGURAÇÃO — edite apenas este bloco
        ========================================================= */
     const CONFIG = {
-      nome: "M1 Películas",
-      nomeCompleto: "M1 Películas Automotivas",
-      slogan: "Proteção, conforto térmico e estilo com acabamento impecável.",
-
       // Número com DDI + DDD, só dígitos. Ex.: 5511999999999
       whatsapp: "5500000000000",
-      mensagemWhatsapp: "Olá! Vim pela página da M1 e gostaria de um orçamento de película.",
+      mensagemWhatsapp: "Olá! Vim pela página da M1 Películas e gostaria de um orçamento.",
 
       site: "https://www.m1peliculasautomotivas.com.br/",
 
-      // Endereço usado para a rota no Google Maps
+      // Endereço usado na rota do Google Maps
       endereco: "M1 Películas Automotivas",
       enderecoCurto: "", // ex.: "Av. Exemplo, 123 — Centro" (aparece no botão)
 
-      // Link direto de avaliação do Google.
-      // No Perfil da Empresa no Google: "Pedir avaliações" → copiar link (ex.: https://g.page/r/XXXX/review)
+      // Link de avaliação do Google (Perfil da Empresa → "Pedir avaliações")
+      // ex.: https://g.page/r/XXXXXXXX/review
       linkAvaliacao: "",
 
       instagram: "", // ex.: "https://instagram.com/m1peliculas"
-      logo: "",      // ex.: "logo.png" — se vazio, usa o monograma "M1"
     };
     /* ========================================================= */
 
     const $ = (id) => document.getElementById(id);
     const enc = encodeURIComponent;
 
-    $("title").textContent = CONFIG.nome;
-    $("tagline").textContent = CONFIG.slogan;
-    $("footer-name").textContent = CONFIG.nomeCompleto;
     $("year").textContent = new Date().getFullYear();
-
     $("btn-whatsapp").href = `https://wa.me/${CONFIG.whatsapp}?text=${enc(CONFIG.mensagemWhatsapp)}`;
     $("btn-site").href = CONFIG.site;
     $("btn-maps").href = `https://www.google.com/maps/dir/?api=1&destination=${enc(CONFIG.endereco)}`;
     $("btn-review").href = CONFIG.linkAvaliacao ||
       `https://www.google.com/maps/search/?api=1&query=${enc(CONFIG.endereco)}`;
-
     if (CONFIG.enderecoCurto) $("address").textContent = CONFIG.enderecoCurto;
-
     if (CONFIG.instagram) {
       $("link-instagram").href = CONFIG.instagram;
       $("link-instagram").classList.remove("hidden");
-    }
-
-    if (CONFIG.logo) {
-      const img = new Image();
-      img.alt = CONFIG.nomeCompleto;
-      img.onload = () => { $("logo").replaceChildren(img); };
-      img.src = CONFIG.logo;
     }
   </script>
 </body>
