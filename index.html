@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>M1 Películas Automotivas</title>
+  <meta name="description" content="M1 Películas Automotivas — aplicação premium de películas para o seu veículo. Fale conosco pelo WhatsApp, visite nosso site, avalie no Google ou trace sua rota." />
+  <meta name="theme-color" content="#07080a" />
+  <meta property="og:title" content="M1 Películas Automotivas" />
+  <meta property="og:description" content="Proteção, conforto e estilo. Aplicação premium de películas automotivas." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23d9b26a'%3EM1%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07080a;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f1ec;
+      --muted: #8e8f94;
+      --gold: #d9b26a;
+      --gold-soft: #f0d9a8;
+      --wa: #25d366;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px calc(32px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ---------- Fundo: vidro escuro com reflexos ---------- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg::before {
+      /* brilho dourado suave no topo */
+      content: "";
+      position: absolute;
+      top: -30vmax;
+      left: 50%;
+      width: 80vmax;
+      height: 60vmax;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(217, 178, 106, 0.16), transparent 70%);
+      filter: blur(10px);
+    }
+    .bg::after {
+      /* vinheta */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+    }
+    .sheen {
+      /* faixa de reflexo que atravessa, como luz passando no vidro */
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
+      transform: rotate(18deg);
+      animation: sheen 9s ease-in-out infinite;
+    }
+    @keyframes sheen {
+      0%, 15% { left: -60%; }
+      65%, 100% { left: 130%; }
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- Conteúdo ---------- */
+    main {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    }
+    @keyframes reveal { to { opacity: 1; transform: none; } }
+
+    .logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 55%),
+        #0d0e11;
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.9),
+        0 0 0 6px rgba(255, 255, 255, 0.02),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-mark {
+      font-family: "Unbounded", sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, var(--gold-soft), var(--gold) 60%, #a5803f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .eyebrow {
+      margin-top: 28px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .eyebrow::after { transform: scaleX(-1); }
+
+    h1 {
+      margin-top: 14px;
+      font-family: "Unbounded", sans-serif;
+      font-weight: 500;
+      font-size: clamp(26px, 7vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 300;
+      max-width: 320px;
+    }
+
+    /* ---------- Botões ---------- */
+    .links {
+      margin-top: 36px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      --accent: var(--gold);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      text-align: left;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn::after {
+      /* reflexo ao passar o mouse */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+    .btn:hover, .btn:focus-visible {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+      outline: none;
+    }
+    .btn:hover::after, .btn:focus-visible::after { transform: translateX(100%); }
+    .btn:active { transform: translateY(0) scale(0.99); }
+
+    .icon {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .icon svg { width: 22px; height: 22px; }
+
+    .label { flex: 1; min-width: 0; }
+    .label strong { display: block; font-weight: 500; font-size: 15.5px; }
+    .label span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+
+    .arrow {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .btn:hover .arrow { transform: translateX(3px); color: var(--text); }
+
+    /* WhatsApp: destaque principal */
+    .btn.primary {
+      --accent: #fff;
+      background: linear-gradient(135deg, #1fb457, #128c4a);
+      border-color: rgba(37, 211, 102, 0.5);
+      box-shadow: 0 18px 40px -16px rgba(37, 211, 102, 0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #25c862, #149a51);
+      border-color: rgba(37, 211, 102, 0.8);
+      box-shadow: 0 22px 46px -16px rgba(37, 211, 102, 0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .btn.primary .icon { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.22); }
+    .btn.primary .label span { color: rgba(255, 255, 255, 0.8); }
+    .btn.primary .arrow { color: rgba(255, 255, 255, 0.85); }
+
+    .label span.stars { display: inline; margin: 0; color: var(--gold); letter-spacing: 2px; font-size: 11px; }
+
+    /* ---------- Rodapé ---------- */
+    footer {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .social { display: flex; gap: 10px; }
+    .social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .social a:hover { color: var(--gold); border-color: var(--border-strong); transform: translateY(-2px); }
+    .social svg { width: 18px; height: 18px; }
+    .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sheen { animation: none; display: none; }
+      .reveal { animation: none; opacity: 1; transform: none; }
+      .btn, .btn::after, .arrow { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="sheen"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main>
+    <div class="logo reveal" style="animation-delay:.05s" id="logo">
+      <span class="logo-mark">M1</span>
+    </div>
+
+    <p class="eyebrow reveal" style="animation-delay:.15s">Películas Automotivas</p>
+    <h1 class="reveal" style="animation-delay:.22s" id="title">M1 Películas</h1>
+    <p class="tagline reveal" style="animation-delay:.3s" id="tagline">
+      Proteção, conforto térmico e estilo com acabamento impecável.
+    </p>
+
+    <nav class="links" aria-label="Links principais">
+      <a class="btn primary reveal" style="animation-delay:.4s" id="btn-whatsapp" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.98 6.67 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.45 9.43m8.04-17.47A11.3 11.3 0 0 0 12.05.7C5.78.7.67 5.8.67 12.07c0 2 .52 3.96 1.52 5.69L.58 23.66l6.04-1.58a11.35 11.35 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.33-8.05"/></svg>
+        </span>
+        <span class="label">
+          <strong>Falar no WhatsApp</strong>
+          <span>Orçamento sem compromisso</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="btn reveal" style="animation-delay:.48s" id="btn-site" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.6 3.8 5.8 3.8 9.5s-1.3 6.9-3.8 9.5c-2.5-2.6-3.8-5.8-3.8-9.5S9.5 5.1 12 2.5z"/></svg>
+        </span>
+        <span class="label">
+          <strong>Acessar o site</strong>
+          <span>Conheça nossos serviços e películas</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="btn reveal" style="animation-delay:.56s" id="btn-review" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.08 6.33L12 17.31 6.32 20.3l1.08-6.33-4.6-4.49 6.36-.92L12 2.8z"/></svg>
+        </span>
+        <span class="label">
+          <strong>Avaliar no Google</strong>
+          <span><span class="stars">★★★★★</span>&nbsp; Sua opinião faz a diferença</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="btn reveal" style="animation-delay:.64s" id="btn-maps" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
+        </span>
+        <span class="label">
+          <strong>Como chegar</strong>
+          <span id="address">Traçar rota no Google Maps</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <footer class="reveal" style="animation-delay:.75s">
+      <div class="social">
+        <a id="link-instagram" class="hidden" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+      <p>© <span id="year"></span> <span id="footer-name">M1 Películas Automotivas</span></p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================
+       CONFIGURAÇÃO — edite apenas este bloco
+       ========================================================= */
+    const CONFIG = {
+      nome: "M1 Películas",
+      nomeCompleto: "M1 Películas Automotivas",
+      slogan: "Proteção, conforto térmico e estilo com acabamento impecável.",
+
+      // Número com DDI + DDD, só dígitos. Ex.: 5511999999999
+      whatsapp: "5500000000000",
+      mensagemWhatsapp: "Olá! Vim pela página da M1 e gostaria de um orçamento de película.",
+
+      site: "https://www.m1peliculasautomotivas.com.br/",
+
+      // Endereço usado para a rota no Google Maps
+      endereco: "M1 Películas Automotivas",
+      enderecoCurto: "", // ex.: "Av. Exemplo, 123 — Centro" (aparece no botão)
+
+      // Link direto de avaliação do Google.
+      // No Perfil da Empresa no Google: "Pedir avaliações" → copiar link (ex.: https://g.page/r/XXXX/review)
+      linkAvaliacao: "",
+
+      instagram: "", // ex.: "https://instagram.com/m1peliculas"
+      logo: "",      // ex.: "logo.png" — se vazio, usa o monograma "M1"
+    };
+    /* ========================================================= */
+
+    const $ = (id) => document.getElementById(id);
+    const enc = encodeURIComponent;
+
+    $("title").textContent = CONFIG.nome;
+    $("tagline").textContent = CONFIG.slogan;
+    $("footer-name").textContent = CONFIG.nomeCompleto;
+    $("year").textContent = new Date().getFullYear();
+
+    $("btn-whatsapp").href = `https://wa.me/${CONFIG.whatsapp}?text=${enc(CONFIG.mensagemWhatsapp)}`;
+    $("btn-site").href = CONFIG.site;
+    $("btn-maps").href = `https://www.google.com/maps/dir/?api=1&destination=${enc(CONFIG.endereco)}`;
+    $("btn-review").href = CONFIG.linkAvaliacao ||
+      `https://www.google.com/maps/search/?api=1&query=${enc(CONFIG.endereco)}`;
+
+    if (CONFIG.enderecoCurto) $("address").textContent = CONFIG.enderecoCurto;
+
+    if (CONFIG.instagram) {
+      $("link-instagram").href = CONFIG.instagram;
+      $("link-instagram").classList.remove("hidden");
+    }
+
+    if (CONFIG.logo) {
+      const img = new Image();
+      img.alt = CONFIG.nomeCompleto;
+      img.onload = () => { $("logo").replaceChildren(img); };
+      img.src = CONFIG.logo;
+    }
+  </script>
+</body>
+</html>
