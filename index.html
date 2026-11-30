@@ -45,7 +45,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(16px, 4svh, 40px) 16px calc(clamp(12px, 2.5svh, 28px) + env(safe-area-inset-bottom));
+      padding: clamp(16px, 4svh, 40px) 16px calc(clamp(34px, 5svh, 56px) + env(safe-area-inset-bottom));
+      position: relative;
       overflow-x: hidden;
     }
 
@@ -94,18 +95,18 @@
     }
     .streaks i {
       position: absolute; display: block;
-      height: 2px; border-radius: 2px;
-      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,40,30,.9), transparent);
       opacity: 0;
       animation: streak var(--d, 5s) linear infinite;
       animation-delay: var(--delay, 0s);
-      filter: drop-shadow(0 0 6px rgba(255, 26, 18, 0.8));
+      filter: drop-shadow(0 0 4px rgba(255, 26, 18, 0.6));
     }
-    .streaks i.w { background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); filter: none; height: 1px; }
+    .streaks i.w { background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); filter: none; }
     @keyframes streak {
       0%   { transform: translateX(-60vw); opacity: 0; }
-      15%  { opacity: 1; }
-      70%  { opacity: 1; }
+      15%  { opacity: .6; }
+      70%  { opacity: .6; }
       100% { transform: translateX(160vw); opacity: 0; }
     }
 
@@ -145,10 +146,10 @@
       font-family: "Saira", sans-serif;
       font-style: italic;
       font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.28em;
+      font-size: 12px;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: #d6d6da;
+      color: #cfd0d4;
       display: flex; align-items: center; gap: 10px;
     }
     .tagline b { color: var(--red); font-weight: 800; }
@@ -172,8 +173,8 @@
       text-decoration: none;
       text-align: left;
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 60%),
-        var(--glass);
+        linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0) 55%),
+        rgba(14, 14, 17, 0.72);
       clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -185,7 +186,7 @@
     .btn::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
       padding: 1px;
-      background: linear-gradient(135deg, var(--line-strong), var(--line) 40%, var(--line) 70%, rgba(255,26,18,.35));
+      background: linear-gradient(170deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 35%, rgba(255,255,255,.04) 75%, rgba(255,40,30,.28));
       clip-path: inherit;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
@@ -196,7 +197,7 @@
       position: absolute; left: 0; top: 22%; bottom: 22%;
       width: 3px; background: var(--red);
       box-shadow: 0 0 12px var(--red);
-      transform: scaleY(.45); opacity: .7;
+      transform: scaleY(.3); opacity: 0;
       transition: transform .3s ease, opacity .3s ease;
     }
     /* reflexo ao passar o mouse */
@@ -216,47 +217,52 @@
       flex: none; width: 44px; height: 44px;
       display: grid; place-items: center;
       color: #fff;
-      background: linear-gradient(160deg, #2a2a30, #121215);
-      border: 1px solid var(--line-strong);
+      background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.12);
       clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
     }
-    .icon svg { width: 21px; height: 21px; }
+    .icon svg { width: 20px; height: 20px; }
 
     .label { flex: 1; min-width: 0; }
     .label strong {
       display: block;
-      font-family: "Saira", sans-serif; font-style: italic; font-weight: 800;
-      font-size: 16.5px; letter-spacing: .02em; text-transform: uppercase;
+      font-family: "Saira", sans-serif; font-style: italic; font-weight: 700;
+      font-size: 15.5px; letter-spacing: .07em; text-transform: uppercase;
     }
-    .label small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .label small { display: block; margin-top: 1px; font-size: 12.5px; color: #85868c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .stars { color: var(--red); letter-spacing: 2px; font-size: 11px; margin-right: 4px; }
 
-    .arrow { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .25s, color .25s; }
+    .arrow { flex: none; width: 16px; height: 16px; color: #6f7076; transition: transform .25s, color .25s; }
     .btn:hover .arrow { transform: translateX(3px); color: #fff; }
 
     /* principal: WhatsApp em vermelho da marca */
     .btn.primary {
-      background: linear-gradient(135deg, #ff2a1f 0%, #e00b00 55%, #a80500 100%);
-      box-shadow: 0 0 0 1px rgba(255,80,70,.4) inset;
-      filter: drop-shadow(0 14px 28px rgba(255, 26, 18, 0.35));
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 45%),
+        linear-gradient(120deg, #f2190f 0%, #c90a02 50%, #8f0400 100%);
+      filter: drop-shadow(0 12px 26px rgba(230, 20, 10, 0.28));
     }
-    .btn.primary:hover { background: linear-gradient(135deg, #ff3b30 0%, #f01200 55%, #b80600 100%); }
+    .btn.primary:hover { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%), linear-gradient(120deg, #ff2a1f 0%, #d80c03 50%, #9d0500 100%); }
     .btn.primary::before { background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.1) 50%, rgba(0,0,0,.2)); }
     .btn.primary .bar { display: none; }
-    .btn.primary .icon { background: rgba(0,0,0,.22); border-color: rgba(255,255,255,.3); }
+    .btn.primary .icon { background: rgba(0,0,0,.18); border-color: rgba(255,255,255,.28); }
     .btn.primary .label small { color: rgba(255,255,255,.85); }
     .btn.primary .arrow { color: #fff; }
 
     /* =================== RODAPÉ =================== */
     footer { margin-top: clamp(16px, 3.4svh, 32px); display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6svh, 14px); color: #6d6e74; font-size: 12px; }
     .credit {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: #6d6e74; text-decoration: none; font-size: 11.5px; letter-spacing: .02em;
-      padding: 6px 8px; transition: color .2s, opacity .2s;
+      position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #55565b; text-decoration: none; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 8px; white-space: nowrap;
+      opacity: 0; transition: opacity .25s;
+      animation: credit-in 1s ease .9s forwards;
     }
-    .credit img { height: 17px; width: auto; display: block; opacity: .75; transition: opacity .2s; }
-    .credit:hover { color: var(--muted); }
-    .credit:hover img { opacity: 1; }
+    @keyframes credit-in { to { opacity: .7; } }
+    .credit img { height: 13.5px; width: auto; display: block; }
+    .credit:hover, .credit:focus-visible { opacity: 1 !important; }
     .social { display: flex; gap: 10px; }
     .social a {
       width: 40px; height: 40px; display: grid; place-items: center;
@@ -266,7 +272,7 @@
     }
     .social a:hover { color: var(--red); transform: translateY(-2px); }
     .social svg { width: 18px; height: 18px; }
-    .rule { width: 64px; height: 3px; background: var(--red); transform: skewX(-24deg); box-shadow: 0 0 10px rgba(255,26,18,.6); }
+    .rule { width: 48px; height: 2px; background: linear-gradient(90deg, transparent, var(--red), transparent); transform: skewX(-24deg); }
     .hidden { display: none !important; }
 
     /* telas baixas: compacta para caber sem rolagem */
@@ -289,6 +295,7 @@
       .streaks, .sheen { display: none; }
       .glow-red { animation: none; }
       .reveal { animation: none; opacity: 1; transform: none; }
+      .credit { animation: none; opacity: .7; }
     }
   </style>
 </head>
@@ -378,11 +385,12 @@
         </a>
       </div>
       <span class="rule"></span>
-      <a class="credit" href="https://armetec.com.br" target="_blank" rel="noopener">
-        Desenvolvido por <img src="assets/armetec.png" alt="Armetec" width="420" height="99" />
-      </a>
     </footer>
   </main>
+
+  <a class="credit" href="https://armetec.com.br" target="_blank" rel="noopener">
+        Desenvolvido por <img src="assets/armetec.png" alt="Armetec" width="420" height="99" />
+      </a>
 
   <script>
     /* =========================================================
